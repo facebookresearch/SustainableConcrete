@@ -24,6 +24,7 @@ on:
       - 'test/e2e/**'
       - 'playwright.config.ts'
       - 'package.json'
+      - 'package-lock.json'
       - '.github/workflows/e2e.yml'
   pull_request:
     branches: [main, master]
@@ -65,7 +66,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
