@@ -45,7 +45,8 @@ env:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    # Playwright 1.59.1 cannot install browsers on Ubuntu 26.04 (ubuntu-latest).
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     strategy:
