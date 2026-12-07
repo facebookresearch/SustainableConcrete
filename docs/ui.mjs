@@ -11,6 +11,7 @@
  */
 
 import { predictStrengthCurve, predictStrengthMeanOnly, predictGWP, predictCost, initStrengthModel, initWASM } from "./gp.mjs";
+import { setupStrengthCurveTooltip } from "./curve-tooltip.mjs";
 import { stepPreviewComposition } from "./preview_state.mjs";
 import {
   computeAvailablePlotSize,
@@ -131,7 +132,8 @@ let compositionsData = null;
 let currentComposition = null; // current slider values (without time)
 let scatterDay = 28;
 let scatterXAxis = "gwp"; // "gwp" or "cost"
-let curveObsPositions = []; // [{px, py, time, strength}] for tooltip hit-testing
+let curveObsPositions = []; // [{px, py, time, strength, idx}] for tooltip hit-testing
+let curveTooltip = null; // receives the latest painted samples from drawStrengthCurve
 // Unified-loop-owned composition transition. The target is also the intended
 // end state used by click-to-edit while the interpolation is in flight.
 let compositionTransition = null; // {startComp, targetComp, startTime, duration}
@@ -2408,6 +2410,10 @@ function drawStrengthCurve() {
     plot.top + legendPadY,
   );
   ctx.restore();
+
+  // Retain the rendered posterior so pointer movement need not redraw the
+  // canvas or run the GP. The overlay tracks later animation frames too.
+  curveTooltip?.updateFrame({ plot, times, means, stds, yScale, sf, observations: curveObsPositions });
 }
 
 // --- Cached Pareto Mask (O(n²) — avoid recomputing every frame) ---
@@ -3793,59 +3799,14 @@ function setupEventListeners() {
     });
   });
 
-  // Tooltip on strength curve canvas for observed data points
-  const curveCanvas = document.getElementById("curve-canvas");
-  const tooltip = document.createElement("div");
-  tooltip.className = "tooltip";
-  tooltip.style.display = "none";
-  document.body.appendChild(tooltip);
-
-  curveCanvas.addEventListener("mousemove", (e) => {
-    const rect = curveCanvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-
-    // Check if cursor is near any observation point
-    let hit = null;
-    let hitIdx = null;
-    for (const pt of curveObsPositions) {
-      const dx = mx - pt.px;
-      const dy = my - pt.py;
-      if (dx * dx + dy * dy < 100) { // within 10px radius
-        hit = pt;
-        hitIdx = pt.idx;
-        break;
-      }
-    }
-
-    // Update hover state for animation
-    if (hitIdx !== hoveredCurveObsIdx) {
-      hoveredCurveObsIdx = hitIdx;
-      curveObsHoverScale = 0;
+  curveTooltip = setupStrengthCurveTooltip(document.getElementById("curve-canvas"), {
+    getUnits: U,
+    setHoveredObservation(index) {
+      if (index === hoveredCurveObsIdx) return;
+      hoveredCurveObsIdx = index;
+      if (index !== null) curveObsHoverScale = 0;
       invalidateCanvases(CANVAS_CURVE);
-    }
-
-    if (hit) {
-      const dispStrength = (hit.strength * U().strengthFactor);
-      const unit = U().strength;
-      tooltip.textContent = `Day ${hit.time}: ${dispStrength < 10 ? dispStrength.toFixed(1) : Math.round(dispStrength).toLocaleString()} ${unit}`;
-      tooltip.style.display = "block";
-      tooltip.style.left = `${e.clientX + 12}px`;
-      tooltip.style.top = `${e.clientY - 28}px`;
-      curveCanvas.style.cursor = "pointer";
-    } else {
-      tooltip.style.display = "none";
-      curveCanvas.style.cursor = "default";
-    }
-  });
-
-  curveCanvas.addEventListener("mouseleave", () => {
-    tooltip.style.display = "none";
-    curveCanvas.style.cursor = "default";
-    if (hoveredCurveObsIdx !== null) {
-      hoveredCurveObsIdx = null;
-      invalidateCanvases(CANVAS_CURVE);
-    }
+    },
   });
 }
 
@@ -4026,6 +3987,9 @@ if (typeof location !== "undefined" &&
     // ready". Anything asserting on predictions or curve transitions must wait
     // on this rather than on a rendered slider.
     get modelReady() { return strengthParams !== null; },
+    get curveObservationPositions() {
+      return curveObsPositions.map(({ px, py }) => ({ x: px, y: py }));
+    },
     // Index of the scatter point under the cursor, or null. Exposed so tests
     // can verify hover works during the pre-model window: the mousemove
     // handler bails on a missing canvas scale stash, and a regression there

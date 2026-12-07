@@ -45,6 +45,7 @@ property on a PR, add a spec for it before merging.
 | `preview-curve.spec.ts`       | Initial Mix population is immediate; later Mix Insight changes commit semantics immediately and use the shared interruptible intrinsic-size transaction without stale content | desktop |
 | `preview-curve.spec.ts`       | Strength curve transition state is active right after MS toggle and clears after ~350 ms | desktop |
 | `preview-curve.spec.ts`       | Edge Material Source preview pulses stay inside the nearest intentional Composition clip under the shared all-sided safe-area contract and stack above sibling controls | desktop+mobile |
+| `curve-hover.spec.ts`         | Mouse and touch read the rendered prediction and uncertainty; measured points take priority; off-canvas dismissal and unit changes work without pointer-driven model redraws | desktop+mobile+mobile-webkit+desktop-webkit |
 | `lengthscale-identifiability.spec.ts` | Served `docs/model/strength.json` has every feature lengthscale below 100 (else sliders go unresponsive) | desktop |
 | `font-uniformity.spec.ts`     | `.mix-insight-text`, `.ingredient-insight-text`, and an expanded `.ref-desc` share computed font size | desktop+mobile |
 | `references.spec.ts`          | Stable wrapping metadata keeps citation actions at inline-end and summaries full-width; native disclosures retain focus/inert/interruption semantics, mobile summaries meet 44px, intrinsic growth precedes scrolling, and `.ref-list` focusability follows overflow | desktop+mobile+mobile-webkit+desktop-webkit |
