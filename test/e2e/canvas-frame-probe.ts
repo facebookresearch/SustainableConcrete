@@ -195,14 +195,8 @@ export async function hoverRenderedScatterPoint(page: Page): Promise<Locator> {
 
 export async function hoverRenderedCurveObservation(page: Page): Promise<void> {
   const canvas = page.locator("#curve-canvas");
-  const box = await canvas.boundingBox();
-  if (!box) throw new Error("curve canvas has no bounding box");
-
-  for (let y = 20; y < box.height - 20; y += 5) {
-    for (let x = 50; x < box.width - 20; x += 5) {
-      await page.mouse.move(box.x + x, box.y + y);
-      if (await page.locator(".tooltip").isVisible()) return;
-    }
-  }
-  throw new Error("could not locate a rendered curve observation");
+  const point = await page.evaluate(() => window.__test?.curveObservationPositions[0]);
+  if (!point) throw new Error("no rendered curve observation");
+  await canvas.hover({ position: point });
+  await expect(page.locator("#strength-curve-tooltip")).toHaveAttribute("data-kind", "observation");
 }

@@ -959,9 +959,26 @@ h2 {
 .curve-body {
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 .curve-body #curve-canvas {
   flex: 0 0 auto;
+}
+.curve-hover-guide {
+  position: absolute;
+  pointer-events: none;
+  color: var(--canvas-text);
+  border-inline-start: 1px dashed currentColor;
+}
+.curve-hover-guide span {
+  position: absolute;
+  inset-inline-start: 0;
+  transform: translate(-50%, -50%);
+  inline-size: 10px;
+  block-size: 10px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 /* Extrapolation warning — absolute positioned top-right */

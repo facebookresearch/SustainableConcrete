@@ -23,6 +23,7 @@ const desktopWebKitSmoke = new RegExp([
   "both axis objectives remain visible",
   "CSS and JavaScript share the same responsive plot inset contract",
   "filter and reference edge controls reserve outward focus",
+  "strength curve tooltip",
 ].join("|"));
 
 /**
@@ -87,7 +88,7 @@ export default defineConfig({
       // Sticky positioning, overflow clipping, and responsive canvas sizing
       // have engine-specific iOS behavior. Exercise only those integration
       // contracts in WebKit so Safari coverage does not duplicate the full suite.
-      testMatch: /(background-coverage|canvas-scheduling|filter-motion|ingredient-insight|mobile-panel-toggle|mobile-slider-layout|panel-geometry|plot-geometry|reduced-motion|references|scatter-toggle|touch-targets|visual-effects)\.spec\.ts/,
+      testMatch: /(background-coverage|canvas-scheduling|curve-hover|filter-motion|ingredient-insight|mobile-panel-toggle|mobile-slider-layout|panel-geometry|plot-geometry|reduced-motion|references|scatter-toggle|touch-targets|visual-effects)\.spec\.ts/,
       use: {
         ...devices["iPhone 14"],
       },
@@ -96,7 +97,7 @@ export default defineConfig({
       name: "desktop-webkit",
       // Keep desktop Safari as a focused compatibility smoke lane. The broader
       // interaction and timing matrices run in Chromium and mobile WebKit.
-      testMatch: /(ingredient-insight|panel-geometry|plot-geometry|references|scatter-toggle|visual-effects)\.spec\.ts/,
+      testMatch: /(curve-hover|ingredient-insight|panel-geometry|plot-geometry|references|scatter-toggle|visual-effects)\.spec\.ts/,
       grep: desktopWebKitSmoke,
       use: {
         ...devices["Desktop Safari"],
