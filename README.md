@@ -123,6 +123,8 @@ The models can be used for a variety of tasks, including but not limited to
 
 # Examples
 
+**New to BOxCrete?** Start with the [supplier implementation guide](docs/supplier-implementation-guide.md) ([printable PDF](docs/supplier-implementation-guide.pdf)) for setup, preparing trial-batch data, and validating the model on local materials.
+
 ## Compressive Strength Model
 
 The `SustainableConcreteModel` in [`boxcrete/concrete_model.py`](boxcrete/concrete_model.py) includes a strength_model that predicts the evolution of compressive strength as a function of mixture composition. A demo is provided in [`notebooks/strength_curve_prediction_demo.ipynb`](notebooks/strength_curve_prediction_demo.ipynb), which demonstrates how the model can be used to predict the full strength development curve for any user-specified mix. A comprehensive tutorial covering prediction, calibration, Pareto frontiers, and gradient-based experimental design is available in [`notebooks/prediction_and_optimization_tutorial.ipynb`](notebooks/prediction_and_optimization_tutorial.ipynb). The model is based on Gaussian Process (GP) regression and incorporates custom modeling steps to ensure physically consistent strength evolution and calibrated uncertainty.
