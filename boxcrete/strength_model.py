@@ -76,7 +76,7 @@ from boxcrete.features import (
 )
 from boxcrete.kernels import make_gated_strength_kernel_builder
 from boxcrete.likelihoods import GatedGaussianLikelihood
-from boxcrete.utils import derive_bounds_from_X, load_concrete_strength
+from boxcrete.utils import ASSET_DIR, derive_bounds_from_X, load_concrete_strength
 
 _CHAMPION_VARIANT = "B''+F5_alllog+gated_t+gated_noise+maxscale_zeromean"
 
@@ -498,7 +498,7 @@ def load_pretrained_strength_gp(
     Args:
         state_dict_path: Optional path to a ``.pt`` state-dict file.
             ``None`` (default) loads from the canonical
-            ``docs/model/strength_model.pt`` in the repo.
+            ``docs/model/strength_model.pt`` shipped with the package.
 
     Returns:
         A ``SingleTaskGP`` configured with the V2 strength-GP architecture
@@ -530,12 +530,7 @@ def load_pretrained_strength_gp(
         ``regenerate_strength_json.py`` exported.
     """
     if state_dict_path is None:
-        state_dict_path = str(
-            Path(__file__).resolve().parent.parent
-            / "docs"
-            / "model"
-            / "strength_model.pt"
-        )
+        state_dict_path = str(Path(ASSET_DIR) / "docs" / "model" / "strength_model.pt")
 
     # 1. Build a fresh V2 model with NO optimization (maxiter=0
     #    runs the construction code path but exits before any

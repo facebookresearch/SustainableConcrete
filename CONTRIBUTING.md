@@ -36,7 +36,8 @@ make format       # apply black formatting in-place
 ```
 
 `make check` runs (in seconds): black, flake8, pytest with the 100%
-coverage gate, the JS GP sync test, and notebook format validation.
+coverage gate, the installed-package check, the JS GP sync test,
+and notebook format validation.
 
 ### Before pushing — full CI parity
 

@@ -13,7 +13,7 @@
 # === Fast (seconds) ===
 #   make lint               - black --check + flake8     (tests.yml :lint)
 #   make format             - apply black formatting in-place
-#   make test-py            - pytest with 100% coverage  (tests.yml :test)
+#   make test-py            - pytest with 100% coverage + installed-package check (tests.yml :test)
 #   make test-js            - JS GP sync test            (js-sync.yml)
 #   make test-notebook-fmt  - nbformat validation        (notebooks.yml :notebook-lint)
 #
@@ -49,7 +49,7 @@ help:
 	@echo "  Fast:"
 	@echo "    make lint               - black --check + flake8"
 	@echo "    make format             - apply black formatting in-place"
-	@echo "    make test-py            - pytest with 100% coverage gate"
+	@echo "    make test-py            - pytest with 100% coverage gate + installed-package check"
 	@echo "    make test-js            - JS GP sync test"
 	@echo "    make test-notebook-fmt  - nbformat validation"
 	@echo ""
@@ -109,6 +109,7 @@ format:
 # the suite measured 265 s, slower than not parallelising at all. Recorded here
 # so it is not rediscovered.
 test-py:
+	$(PYTHON) experiments/check_installed_package.py
 	$(PYTHON) -m pytest test/ -v --tb=short --cov=boxcrete --cov-report=term-missing --cov-fail-under=100
 
 # --- JS GP sync test ------------------------------------------------
