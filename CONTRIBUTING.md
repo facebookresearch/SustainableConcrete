@@ -36,13 +36,13 @@ make format       # apply black formatting in-place
 ```
 
 `make check` runs (in seconds): black, flake8, pytest with the 100%
-coverage gate, the installed-package check, the JS GP sync test,
-and notebook format validation.
+coverage gate, the JS GP sync test, and notebook format validation.
 
 ### Before pushing — full CI parity
 
 ```bash
 make check-all    # everything `make check` runs PLUS:
+                  #   - installed-package check (builds a wheel)
                   #   - execute every notebook (4-mode matrix)
                   #   - Playwright (desktop + mobile)
                   #   - Lighthouse CI
@@ -57,6 +57,7 @@ the right command to run before a force-push. It takes several minutes.
 |---------------------------|------------------------------------------------|
 | `make lint`               | `tests.yml` :lint                              |
 | `make test-py`            | `tests.yml` :test                              |
+| `make test-package`       | `tests.yml` :test                              |
 | `make test-js`            | `js-sync.yml`                                  |
 | `make test-notebook-fmt`  | `notebooks.yml` :notebook-lint                 |
 | `make test-notebooks`     | `notebooks.yml` :mode-{dependent,independent}  |

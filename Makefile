@@ -13,7 +13,8 @@
 # === Fast (seconds) ===
 #   make lint               - black --check + flake8     (tests.yml :lint)
 #   make format             - apply black formatting in-place
-#   make test-py            - pytest with 100% coverage + installed-package check (tests.yml :test)
+#   make test-py            - pytest with 100% coverage  (tests.yml :test)
+#   make test-package       - installed-package check    (tests.yml :test)
 #   make test-js            - JS GP sync test            (js-sync.yml)
 #   make test-notebook-fmt  - nbformat validation        (notebooks.yml :notebook-lint)
 #
@@ -39,7 +40,7 @@ PYTHON ?= python
 
 .PHONY: help \
         lint format \
-        test-py test-js test-notebook-fmt test-notebooks \
+        test-py test-package test-js test-notebook-fmt test-notebooks \
         test-e2e test-e2e-all test-plot-geometry test-lighthouse \
         test check check-all
 
@@ -49,7 +50,8 @@ help:
 	@echo "  Fast:"
 	@echo "    make lint               - black --check + flake8"
 	@echo "    make format             - apply black formatting in-place"
-	@echo "    make test-py            - pytest with 100% coverage gate + installed-package check"
+	@echo "    make test-py            - pytest with 100% coverage gate"
+	@echo "    make test-package       - installed-package check"
 	@echo "    make test-js            - JS GP sync test"
 	@echo "    make test-notebook-fmt  - nbformat validation"
 	@echo ""
@@ -109,8 +111,15 @@ format:
 # the suite measured 265 s, slower than not parallelising at all. Recorded here
 # so it is not rediscovered.
 test-py:
-	$(PYTHON) experiments/check_installed_package.py
 	$(PYTHON) -m pytest test/ -v --tb=short --cov=boxcrete --cov-report=term-missing --cov-fail-under=100
+
+# --- Installed-package check ---------------------------------------
+# Mirrors the installed-package step of .github/workflows/tests.yml :test.
+# Kept out of test-py because pip's isolated build needs setuptools and
+# wheel from an index or a local wheel directory, and the unit tests
+# should not depend on build-tool availability.
+test-package:
+	$(PYTHON) experiments/check_installed_package.py
 
 # --- JS GP sync test ------------------------------------------------
 # Mirrors .github/workflows/js-sync.yml. Verifies docs/gp.mjs predicts
@@ -213,4 +222,4 @@ test-lighthouse:
 # --- Aggregates ----------------------------------------------------
 test: test-py test-js test-notebook-fmt
 check: lint test
-check-all: lint test-py test-js test-notebook-fmt test-notebooks test-e2e-all test-lighthouse
+check-all: lint test-py test-package test-js test-notebook-fmt test-notebooks test-e2e-all test-lighthouse

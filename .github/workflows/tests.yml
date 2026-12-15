@@ -63,7 +63,7 @@ jobs:
 
       - name: Check the installed package ships its data files
         run: |
-          python experiments/check_installed_package.py
+          make test-package
 
       - name: Run unit tests with pytest
         run: |

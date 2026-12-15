@@ -15,7 +15,7 @@ the checkout.
 Usage:
     python experiments/check_installed_package.py
 
-``make test-py`` and the CI test job both run it.
+``make test-package`` and the CI test job both run it.
 The check skips outside a Git checkout.
 """
 
