@@ -70,7 +70,16 @@ Repository = "https://github.com/facebookresearch/SustainableConcrete"
 Documentation = "https://github.com/facebookresearch/SustainableConcrete"
 
 [tool.setuptools]
-packages = ["boxcrete"]
+packages = ["boxcrete", "boxcrete._assets.data", "boxcrete._assets.docs.model"]
+
+[tool.setuptools.package-dir]
+"boxcrete._assets.data" = "data"
+"boxcrete._assets.docs.model" = "docs/model"
+
+[tool.setuptools.package-data]
+boxcrete = ["_mix_naming_table.csv"]
+"boxcrete._assets.data" = ["boxcrete_data.csv"]
+"boxcrete._assets.docs.model" = ["strength_model.pt"]
 
 [tool.black]
 line-length = 88
